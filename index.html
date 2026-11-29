@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10243e">
 <title>Sürassist</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sürassist">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#0b1728;--panel:#12243b;--panel2:#182e49;--text:#eef4fb;--muted:#9db0c6;--line:#29415e;--accent:#36a5e8;--accent2:#1e78bd;--good:#36c996;--danger:#f16d78;--shadow:0 12px 32px #0003}
 :root[data-theme="light"]{--bg:#eef3f8;--panel:#fff;--panel2:#f3f7fb;--text:#17283d;--muted:#63758a;--line:#d8e2ec;--accent:#087fc5;--accent2:#096ca8;--good:#138b68;--danger:#c94c59;--shadow:0 8px 24px #19334d12}
@@ -179,5 +186,14 @@ function printPdf(data){const w=window.open('','_blank');if(!w){$('exportMessage
 $('exportButton').onclick=()=>{const data=selectedData();if(!Object.keys(data).length){$('exportMessage').textContent='Lütfen en az bir kayıt türü seçin.';return}const fmtType=$('exportFormat').value,stamp=new Date().toISOString().slice(0,10),name='surassist-'+stamp;if(fmtType==='pdf'){printPdf(data);return}if(fmtType==='xlsx')download(makeXlsx(data),name+'.xlsx');else if(fmtType==='csv')download(new Blob([csvText(data)],{type:'text/csv;charset=utf-8'}),name+'.csv');else download(new Blob(['Sürassist kayıt raporu\n'+new Date().toLocaleString('tr-TR')+'\n\n'+txtText(data)],{type:'text/plain;charset=utf-8'}),name+'.txt');$('exportMessage').textContent='Dosya oluşturuldu. İndirme tarayıcı tarafından başlatıldı.'};
 $('historyFilter').value='all';renderRecent();renderFuelStats();renderHistory();updateRideUI();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => {
+      console.warn('Çevrimdışı destek etkinleştirilemedi:', err);
+    });
+  });
+}
 </script>
 </body></html>
